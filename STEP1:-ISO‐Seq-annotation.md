@@ -123,4 +123,4 @@ python tama/tama_remove_single_read_models_levels.py -b merge_rmpolya.bed -r rm_
 
 ### 3. Output file
 
-The final annotation by TAMA is in [BED] (https://en.wikipedia.org/wiki/BED_(file_format)) format. 
+The final annotation by TAMA is in [BED](https://en.wikipedia.org/wiki/BED_(file_format)) format. 
