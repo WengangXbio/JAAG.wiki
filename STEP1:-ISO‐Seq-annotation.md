@@ -5,6 +5,13 @@
 
 _A schematic illustrates how TAMA works to enhance comprehension of the process by which ISO-Seq-based annotation is generated._
 
+## Requirements
+minimap2 >= 2.16
+
+samtools >= 1.6
+
+python >= 2.7.10
+
 ### 0. Data Preparation (input)
 ref.fa : genome reference sequences (.fa)
 
@@ -121,6 +128,6 @@ python tama/tama_remove_single_read_models_levels.py -b merge_rmpolya.bed -r rm_
 -k [keep_multi remove_multi] Keep or remove multi-exon models if the transcript with only one read support.
 
 
-### 3. Output file
+### 2. Output file
 
 The final annotation by TAMA is in [BED](https://en.wikipedia.org/wiki/BED_(file_format)) format. 
