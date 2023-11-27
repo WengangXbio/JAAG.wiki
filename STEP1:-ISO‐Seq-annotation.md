@@ -101,10 +101,9 @@ python tama/tama_read_support_levels.py -f read_support_rm_polya.txt -o rm_polya
 
 -mt [tama cupcake filter] "filter" indicates the input file is produced from one of TAMA filtering steps.
 
-The example of filelist file (?????)
+The example of filelist file
 ```
-prefix_1  prefix_1_trans_read.bed  trans_read
-prefix_2  prefix_2_trans_read.bed  trans_read
+rm_polya        merge_read_support.txt        read_support
 ```
 
 ###### Remove transcript with only single read support
@@ -122,4 +121,6 @@ python tama/tama_remove_single_read_models_levels.py -b merge_rmpolya.bed -r rm_
 -k [keep_multi remove_multi] Keep or remove multi-exon models if the transcript with only one read support.
 
 
-### 3. Output file 
+### 3. Output file
+
+The final annotation by TAMA is in [BED] (https://en.wikipedia.org/wiki/BED_(file_format)) format. 
