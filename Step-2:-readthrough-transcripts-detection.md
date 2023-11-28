@@ -7,14 +7,18 @@ R >= 3.6.0
 
 seqtk >= 1.4
 
+diamond >= 2.1.8
+
 ### 0. Data Preparation (input)
-merged_rmpolya_rmsingle.bed: ISO-Seq annotations (merged, polyA removal, and single support removal, see [step 1](https://github.com/WengangXbio/JAAG/wiki/STEP1:-ISO%E2%80%90Seq-annotation))
+_merged_rmpolya_rmsingle.bed_: ISO-Seq annotations (merged, polyA removal, and single support removal, see [step 1](https://github.com/WengangXbio/JAAG/wiki/STEP1:-ISO%E2%80%90Seq-annotation))
 
-Uniprot.fa: [Uniprot](https://www.uniprot.org/) protein sequences from close organisms.
+_ref.fa_: genome reference sequences
 
-### 1. Uniprot name extraction
+_Uniprot.fa_: [Uniprot](https://www.uniprot.org/) protein sequences from close organisms.
 
-Proteins, which are proved at either protein or transcript level, will be included, and those ‘LORF’, ‘cDNA’ or ‘Uncharacterized’ proteins will not be considered in the following annotation. 
+### 1. Uniprot data
+
+Proteins, which are proved at either protein or transcript level, will be considered, and those ‘LORF’, ‘cDNA’ or ‘Uncharacterized’ proteins will not be included in the following annotation. 
 
 In this pipeline, proved protein are blast to transcriptome firstly, then 'LORF, cDNA or Uncharacterized' proteins' hits will be removed from blast results.
 
@@ -25,12 +29,26 @@ grep '^>' Uniprot.fa | grep -E 'PE=1||PE=2' | sed 's/^.//' |awk -F ' ' '{print $
 seqtk subseq Uniprot.fa Uniprot.PE12.lst > Uniprot.PE12.fasta
 ```
 
-To extract 'LORF, cDNA or Uncharacterized' proteins' names
+To extract 'LORF, cDNA or Uncharacterized' proteins' names,
 ```
 grep '^>' Uniprot.PE12.fasta |grep -E 'LORF|cDNA|Uncharacterized' | sed 's/^.//' |awk -F ' ' '{print $1}' > Uniprot.PE12.uncharacterized_and_cDNA.name
 ```
-### 1. Convert bed12 to bed6
+
+### 2. Protein blast
+Convert the bed file into a fasta file,
+```
+bedtools getfasta -name -split -s -fi ref.fa -bed merged_rmpolya_rmsingle.bed -fo merged_rmpolya_rmsingle.fasta
+```
+Blast transcriptome sequence with Uniprot database using diamond software
+```
+diamond makedb --in Uniprot.PE12.fasta -d Uniprot.PE12
+diamond blastx --db Uniprot.PE12 --query merge_rmpolya_rmsingle.fa  --sensitive -f 6 --out merge_rmpolya_rmsingle.Uniprot.PE12.results --max-hsps 0 -c1 --strand plus
+```
+### 3. Convert bed12 into bed6
 
 ```
-bed12ToBed6 -i stdin 
+bed12ToBed6 -i merged_rmpolya_rmsingle.bed > merged_rmpolya_rmsingle.bed6
 ```
+
+### 4. readthrough detection
+Run `JAAG_readthrough.V3.r`
