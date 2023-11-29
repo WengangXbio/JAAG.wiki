@@ -51,4 +51,9 @@ bed12ToBed6 -i merged_rmpolya_rmsingle.bed > merged_rmpolya_rmsingle.bed6
 ```
 
 ### 4. readthrough detection
-Run `JAAG_readthrough.V3.r`
+R packages 'splitstackshape', 'dplyr', 'TCseq', 'purrr', 'cluster', 'data.table' are installed before running scripts.
+```
+Rscript JAAG_readthrough_1.r merged_rmpolya_rmsingle.bed6 merge_rmpolya_rmsingle.Uniprot.PE12.results Uniprot.PE12.uncharacterized_and_cDNA.name
+```
+
+
