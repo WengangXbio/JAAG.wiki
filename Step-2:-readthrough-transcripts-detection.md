@@ -63,7 +63,7 @@ _BLAST results_ : BLAST results by diamond ("merge_rmpolya_rmsingle.Uniprot.PE12
 
 _remove protein names_ : LORF, cDNA and Uncharacterized protein names from Uniprot ("Uniprot.PE12.uncharacterized_and_cDNA.name" from step 1).
 
-A file called "merged_rmpolya_rmsingle_coding.readthrough.reassign" will be generated after running 'JAAG_readthrough_1.r'.
+Files called "merged_rmpolya_rmsingle_coding.readthrough.reassign" and "'merged_rmpolya_rmsingle_coding.readthrough.collection" will be generated after running 'JAAG_readthrough_1.r'.
 
 Then run 'JAAG_readthrough_2.r'
 ```
@@ -77,3 +77,25 @@ _TAMA bed_ : Iso-Seq annotation file by TAMA in bed12 format ("merged_rmpolya_rm
 _BLAST results_ : BLAST results by diamond ("merge_rmpolya_rmsingle.Uniprot.PE12.results" from step 2);
 
 _remove protein names_ : LORF, cDNA and Uncharacterized protein names from Uniprot ("Uniprot.PE12.uncharacterized_and_cDNA.name" from step 1).
+
+A file called "merged_rmpolya_rmsingle_coding.readthrough_reassign.bed" will be generated after running 'JAAG_readthrough_2.r'.
+
+### 5. Outputs
+"_merged_rmpolya_rmsingle_coding.readthrough.reassign_"
+```
+G104;G104.1     G104_1;G104_1.1
+G104;G104.2     G104_1;G104_1.2
+G104;G104.3     G104_1;G104_1.3
+G104;G104.14    G104_2;G104_2.14
+G104;G104.15    G104_2;G104_2.15
+G104;G104.16    G104_2;G104_2.16
+G202;G202.1     G202_1;G202_1.1
+G202;G202.2     G202_1;G202_1.2
+G202;G202.3     G202_1;G202_1.3
+G202;G202.14    G202_2;G202_2.14
+G202;G202.15    G202_2;G202_2.15
+G202;G202.16    G202_2;G202_2.16
+```
+The initial column represents the original names of transcripts obtained from TAMA annotations, while the second column signifies the newly assigned names determined during the readthrough step. For instance, a transcript labeled as "G104;G104.1" originally associated with the gene "G104" and named "G104.1" undergoes a readthrough step. Subsequently, it becomes associated with the gene "G104_1," and its updated transcript name is designated as "G104_1.1. In this example, the gene "G104" undergoes a division, resulting in two independent genes: "G104_1" with three corresponding transcripts - "G104_1.1," "G104_1.2," and "G104_1.3," and "G104_2" with its own set of three transcripts - "G104_1.14," "G104_1.15," and "G104_1.16.
+
+"_merged_rmpolya_rmsingle_coding.readthrough.collection_"
