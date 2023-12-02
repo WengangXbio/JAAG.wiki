@@ -52,8 +52,28 @@ bed12ToBed6 -i merged_rmpolya_rmsingle.bed > merged_rmpolya_rmsingle.bed6
 
 ### 4. readthrough detection
 R packages 'splitstackshape', 'dplyr', 'TCseq', 'purrr', 'cluster', 'data.table' are installed before running scripts.
-```
-Rscript JAAG_readthrough_1.r merged_rmpolya_rmsingle.bed6 merge_rmpolya_rmsingle.Uniprot.PE12.results Uniprot.PE12.uncharacterized_and_cDNA.name
-```
 
+Run 'JAAG_readthrough_1.r' firstly,
+```
+Rscript JAAG_readthrough_1.r [TAMA bed6] [BLAST results] [remove protein names]
+```
+_TAMA bed6_ : Iso-Seq annotation file by TAMA in bed6 format ("merged_rmpolya_rmsingle.bed6" from step 3);
 
+_BLAST results_ : BLAST results by diamond ("merge_rmpolya_rmsingle.Uniprot.PE12.results" from step 2);
+
+_remove protein names_ : LORF, cDNA and Uncharacterized protein names from Uniprot ("Uniprot.PE12.uncharacterized_and_cDNA.name" from step 1).
+
+A file called "merged_rmpolya_rmsingle_coding.readthrough.reassign" will be generated after running 'JAAG_readthrough_1.r'.
+
+Then run 'JAAG_readthrough_2.r'
+```
+Rscript JAAG_readthrough_2.r merged_rmpolya_rmsingle_coding.readthrough.reassign merged_rmpolya_rmsingle.bed merge_rmpolya_rmsingle.Uniprot.PE12.results Uniprot.PE12.uncharacterized_and_cDNA.name
+Rscript JAAG_readthrough_2.r [reassign] [TAMA bed] [BLAST results] [remove protein names]
+```
+_reassign_ : the readthrough "reassign" file generated above;
+
+_TAMA bed_ : Iso-Seq annotation file by TAMA in bed12 format ("merged_rmpolya_rmsingle.bed6" from [TAMA step](https://github.com/WengangXbio/JAAG/wiki/STEP1:-ISO%E2%80%90Seq-annotation));
+
+_BLAST results_ : BLAST results by diamond ("merge_rmpolya_rmsingle.Uniprot.PE12.results" from step 2);
+
+_remove protein names_ : LORF, cDNA and Uncharacterized protein names from Uniprot ("Uniprot.PE12.uncharacterized_and_cDNA.name" from step 1).
