@@ -116,8 +116,8 @@ The initial column represents the original names of readthrough transcripts in T
 
 The second column records the newly assigned names of readthrough transcripts in the readthrough step. 
 
-_For instance, a readthrough transcript labeled as "G104;G104.11" is relabeled as "G104_readthrough;G104_readthrough.11" after readthrough step._
+_For instance, a readthrough transcript labeled as "G104;G104.11" is relabeled as "G104_readthrough;G104_readthrough.11" after readthrough step. So it is easy to recognize readthrough transcripts in the final output annotation file._
 
 **3. "_merged_rmpolya_rmsingle_coding.readthrough_reassign.bed_"**
 
-**"XXX.readthrough_reassign.bed"** is the bed file with reassigned names of transcripts that mis-merged genes are corrected with independent gene names.
+**"XXX.readthrough_reassign.bed"** is the bed format file with annotation information. It contains reassigned names of transcripts that mis-merged genes have been corrected with independent gene names.
