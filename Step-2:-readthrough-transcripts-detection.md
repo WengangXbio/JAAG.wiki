@@ -120,4 +120,4 @@ _For instance, a readthrough transcript labeled as "G104;G104.11" is relabeled a
 
 **3. "_merged_rmpolya_rmsingle_coding.readthrough_reassign.bed_"**
 
-**"XXX.readthrough_reassign.bed"** is the bed format file with annotation information. It contains reassigned names of transcripts that mis-merged genes have been corrected with independent gene names.
+**"XXX.readthrough_reassign.bed"** is the bed format file with annotation information. It contains reassigned names that mis-merged transcripts have been corrected belonging to independent gene sets.
