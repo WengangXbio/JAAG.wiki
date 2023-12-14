@@ -65,7 +65,7 @@ _remove protein names_ : LORF, cDNA and Uncharacterized protein names from Unipr
 
 Files called "merged_rmpolya_rmsingle_coding.readthrough.reassign" and "'merged_rmpolya_rmsingle_coding.readthrough.collection" will be generated after running 'JAAG_readthrough_1.r'.
 
-Then run 'JAAG_readthrough_2.r'
+Then run 'JAAG_readthrough_2.r' to create "merged_rmpolya_rmsingle_coding.readthrough_reassign.bed"
 ```
 Rscript JAAG_readthrough_2.r merged_rmpolya_rmsingle_coding.readthrough.reassign merged_rmpolya_rmsingle.bed merge_rmpolya_rmsingle.Uniprot.PE12.results Uniprot.PE12.uncharacterized_and_cDNA.name
 Rscript JAAG_readthrough_2.r [reassign] [TAMA bed] [BLAST results] [remove protein names]
@@ -81,7 +81,7 @@ _remove protein names_ : LORF, cDNA and Uncharacterized protein names from Unipr
 A file called "merged_rmpolya_rmsingle_coding.readthrough_reassign.bed" will be generated after running 'JAAG_readthrough_2.r'.
 
 ### 5. Outputs
-"_merged_rmpolya_rmsingle_coding.readthrough.reassign_"
+**1. "_merged_rmpolya_rmsingle_coding.readthrough.reassign_"**
 ```
 G104;G104.1     G104_1;G104_1.1
 G104;G104.2     G104_1;G104_1.2
@@ -96,6 +96,28 @@ G202;G202.14    G202_2;G202_2.14
 G202;G202.15    G202_2;G202_2.15
 G202;G202.16    G202_2;G202_2.16
 ```
-The initial column represents the original names of transcripts obtained from TAMA annotations, while the second column signifies the newly assigned names determined during the readthrough step. For instance, a transcript labeled as "G104;G104.1" originally associated with the gene "G104" and named "G104.1" undergoes a readthrough step. Subsequently, it becomes associated with the gene "G104_1," and its updated transcript name is designated as "G104_1.1. In this example, the gene "G104" undergoes a division, resulting in two independent genes: "G104_1" with three corresponding transcripts - "G104_1.1," "G104_1.2," and "G104_1.3," and "G104_2" with its own set of three transcripts - "G104_1.14," "G104_1.15," and "G104_1.16.
+**"XXX.readthrough.reassign"** file provides new transcript names that was wrongly assigned in TAMA.
 
-"_merged_rmpolya_rmsingle_coding.readthrough.collection_"
+The initial column represents the original names of transcripts obtained from TAMA annotations.
+
+The second column signifies the newly assigned names in the readthrough step. 
+
+_For instance, a transcript labeled as "G104;G104.1" originally associated with the gene "G104" and named "G104.1" presenting its transcript name. Subsequently, it becomes associated with the gene "G104_1," and its updated transcript name is designated as "G104_1.1. In this example, the gene "G104" undergoes a division, resulting in two independent genes: "G104_1" with three corresponding transcripts - "G104_1.1," "G104_1.2," and "G104_1.3," and "G104_2" with its own set of three transcripts - "G104_1.14," "G104_1.15," and "G104_1.16._
+
+**2. "_merged_rmpolya_rmsingle_coding.readthrough.collection_"**
+```
+G104;G104.11    G104_readthrough;G104_readthrough.11
+G104;G104.13    G104_readthrough;G104_readthrough.13
+G202;G202.10    G202_readthrough;G202_readthrough.10
+```
+**"XXX.readthrough.collection"** file provides readthrough transcripts with their TAMA old names and new assigned names.
+
+The initial column represents the original names of readthrough transcripts in TAMA.
+
+The second column records the newly assigned names of readthrough transcripts in the readthrough step. 
+
+_For instance, a readthrough transcript labeled as "G104;G104.11" is relabeled as "G104_readthrough;G104_readthrough.11" after readthrough step._
+
+**3. "_merged_rmpolya_rmsingle_coding.readthrough_reassign.bed_"**
+
+**"XXX.readthrough_reassign.bed"** is the bed file with reassigned names of transcripts that mis-merged genes are corrected with independent gene names.
