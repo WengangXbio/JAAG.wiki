@@ -16,7 +16,11 @@ BEDTools >= 2.27.1
 
 R >= 3.6.0
 
+picard >=2.23.3
 
+JAVA >=1.8
+
+StringTie >=2.1.0
 
 ### 0. Data Input
 **ref.fa** : genome reference sequences (.fa)
@@ -54,36 +58,44 @@ mkdir g_index && cd g_index
 mv ../ref.fa ./
 hisat2-build ref.fa ref
 ```
-
+### 2. RNA-Seq assembly
+#### 1. Configure the PATH environment
+The scrpt "**RNASEQ_asb.sh**" is used for transcriptome assembly based on RNA-Seq reads. Prior to executing "**RNASEQ_asb.sh**",  ensure that the PATH environment variable is configured to include the following tools: [samtools](http://www.htslib.org/), [picard.jar](https://broadinstitute.github.io/picard/), [hisat2](http://daehwankimlab.github.io/hisat2/manual/), [stringtie](https://ccb.jhu.edu/software/stringtie/), [bedtools](https://bedtools.readthedocs.io/en/latest/) and [JAVA](https://www.java.com/en/). The pathway of [picard.jar](https://broadinstitute.github.io/picard/) is added in a variable called PICARD.
 ```
-for sample_name  in `cat rna_seq.list`; do
-wk_dir='/home/s1874451/schoenebeck_group/WENGANG/JAAG/canfam3.1'
-cd ${wk_dir}
-hisat2 -q -x ./0.reads/hisat.canfam3.1/CanFam3.1\
- -1 ./0.reads/${sample_name}QC.1.fastq -2 ./0.reads/${sample_name}QC.1.fastq \
- -S ./3.rnaseq/${sample_name}.sam 2> ./3.rnaseq/0.hisat.log/${sample_name}.hisat2.log
-samtools sort -o ./3.rnaseq/${sample_name}.sort.bam ./3.rnaseq/${sample_name}.sam
-samtools  view -L ./3.rnaseq/merged_rmpolya_rmsingle_coding.readthrough_reassign.N.bed6 ./3.rnaseq/${sample_name}.sam |awk '$2!=83 && $2!=163 && $2!=161 && $2!=81 && $2!=419 && $2!=339 '|cut -f1 |sort |uniq > ./3.rnaseq/${sample_name}.sort.N.name
-samtools  view -L ./3.rnaseq/merged_rmpolya_rmsingle_coding.readthrough_reassign.P.bed6 ./3.rnaseq/${sample_name}.sam |awk '$2!=99 && $2!=147 && $2!=403 && $2!=355 && $2!=145 && $2!=97 '|cut -f1 |sort |uniq > ./3.rnaseq/${sample_name}.sort.P.name
-samtools view -f256  ./3.rnaseq/${sample_name}.sort.bam |cut -f1 |sort |uniq > ./3.rnaseq/${sample_name}.Multi.name
-cat ./3.rnaseq/${sample_name}.sort.N.name ./3.rnaseq/${sample_name}.sort.P.name |sort|uniq > ./3.rnaseq/${sample_name}.name
-awk -f ./3.rnaseq/vlookup1.awk ./3.rnaseq/${sample_name}.Multi.name ./3.rnaseq/${sample_name}.name |grep "KP" | awk '{print $1}' > ./3.rnaseq/${sample_name}.RM.name
-rm ./3.rnaseq/${sample_name}.sort.N.name ./3.rnaseq/${sample_name}.sort.P.name  ./3.rnaseq/${sample_name}.name  ./3.rnaseq/${sample_name}.Multi.name ./3.rnaseq/${sample_name}.sam
-java -jar /home/s1874451/schoenebeck_group/WENGANG/WZ_software/picard.jar FilterSamReads  \
-I=./3.rnaseq/${sample_name}.sort.bam  O=./3.rnaseq/${sample_name}.sort.JAAG.bam READ_LIST_FILE=./3.rnaseq/${sample_name}.RM.name   \
-FILTER=excludeReadList
-stringtie -o ./3.rnaseq/${sample_name}.gtf  ./3.rnaseq/${sample_name}.sort.JAAG.bam
-rm ./3.rnaseq/${sample_name}.sort.bam ./3.rnaseq/${sample_name}.RM.name
-#build bed file based on strand
-awk '{if($7==".") print $0}' ./3.rnaseq/${sample_name}.gtf | awk '{print $12}' |sort |uniq  > ./3.rnaseq/${sample_name}.RM.SS.gtf.name
-awk '{if($3=="exon"&&$7=="+") print $0}' ./3.rnaseq/${sample_name}.gtf |awk  'BEGIN{OFS="\t"} {print $1, $4, $5, $12}' > ./3.rnaseq/${sample_name}.P.bed6
-awk '{if($3=="exon"&&$7=="-") print $0}' ./3.rnaseq/${sample_name}.gtf |awk  'BEGIN{OFS="\t"} {print $1, $4, $5, $12}' > ./3.rnaseq/${sample_name}.N.bed6
-bedtools intersect -a ./3.rnaseq/${sample_name}.P.bed6 -b ./3.rnaseq/merged_rmpolya_rmsingle_coding.readthrough_reassign.P.bed6 > ./3.rnaseq/${sample_name}.overlap.P.bed6
-bedtools intersect -a ./3.rnaseq/${sample_name}.N.bed6 -b ./3.rnaseq/merged_rmpolya_rmsingle_coding.readthrough_reassign.N.bed6 > ./3.rnaseq/${sample_name}.overlap.N.bed6
-cut -f4 ./3.rnaseq/${sample_name}.overlap.N.bed6 |sort |uniq > ./3.rnaseq/${sample_name}.RM.N.gtf.name
-cut -f4 ./3.rnaseq/${sample_name}.overlap.P.bed6 |sort |uniq > ./3.rnaseq/${sample_name}.RM.P.gtf.name
-cat ./3.rnaseq/${sample_name}.RM.N.gtf.name ./3.rnaseq/${sample_name}.RM.P.gtf.name ./3.rnaseq/${sample_name}.RM.SS.gtf.name > ./3.rnaseq/${sample_name}.RM.gtf.name
-awk -f ./3.rnaseq/vlookup2.awk  ./3.rnaseq/${sample_name}.RM.gtf.name ./3.rnaseq/${sample_name}.gtf |grep 'KP'|awk -F'\t' 'BEGIN{OFS="\t"} {print $1,$2,$3,$4,$5,$6,$7,$8,$9}' > ./3.rnaseq/${sample_name}.JAAG.gtf
-done
-
+export PATH=$PATH:/place/with/the/samtools
+export PICARD=/place/with/the/picard.jar
+export PATH=$PATH:/place/with/the/hisat2
+export PATH=$PATH:/place/with/the/stringtie
+export PATH=$PATH:/place/with/the/bedtools
+export PATH=$PATH:/place/with/the/java
+export PICARD=/place/with/the/picard.jar
 ```
+#### 2. Working directory preparation
+Before running "**RNASEQ_asb.sh**", prepare working directory as the following structure.
+```
+.
+├── RNASEQ_asb.sh
+├── g_index
+│   ├── ref.1.ht2
+│   ├── ref.2.ht2
+│   ├── ref.3.ht2
+│   ├── ref.4.ht2
+│   ├── ref.5.ht2
+│   ├── ref.6.ht2
+│   ├── ref.7.ht2
+│   ├── ref.8.ht2
+│   └── ref.fa
+├── isoseq
+│   ├── merged_rmpolya_rmsingle_coding.readthrough_reassign.bed
+│   ├── merged_rmpolya_rmsingle_coding.readthrough_reassign.bed6
+│   ├── merged_rmpolya_rmsingle_coding.readthrough_reassign.N.bed6
+│   └── merged_rmpolya_rmsingle_coding.readthrough_reassign.P.bed6
+├── rnaseq
+│   ├── sample1_1.clean.fq.gz
+│   ├── sample1_2.clean.fq.gz
+│   ├── sample2_1.clean.fq.gz
+│   ├── sample2_2.clean.fq.gz
+└── scripts
+    └── vlookup.awk
+```
+#### 2. Working directory preparation
