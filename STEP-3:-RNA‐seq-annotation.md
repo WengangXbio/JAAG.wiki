@@ -75,6 +75,7 @@ Before running "**RNASEQ_asb.sh**", prepare working directory as the following s
 ```
 .
 ├── RNASEQ_asb.sh
+├── rna_seq.list
 ├── g_index
 │   ├── ref.1.ht2
 │   ├── ref.2.ht2
@@ -95,7 +96,22 @@ Before running "**RNASEQ_asb.sh**", prepare working directory as the following s
 │   ├── sample1_2.clean.fq.gz
 │   ├── sample2_1.clean.fq.gz
 │   ├── sample2_2.clean.fq.gz
+│   ├── sampleN_1.clean.fq.gz
+│   ├── sampleN_2.clean.fq.gz
 └── scripts
-    └── vlookup.awk
+    ├── vlookup.awk
+    └── vlookup2.awk
 ```
-#### 2. Working directory preparation
+"rna_seq.list" deposits the names of RNA-Seq data, with each row representing an individual sample.
+```
+sample1
+sample2
+...
+sampleN
+```
+#### 3. Running transcriptome annotation
+```
+sh RNASEQ_asb.sh
+```
+### 3. Output
+"**RNASEQ_asb.sh**" will generate a transcriptome annotation file called "merge.candi.gtf" in the **gtf** folder. 
