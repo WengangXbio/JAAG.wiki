@@ -1,5 +1,4 @@
-# STEP3: RNA-seq annotation based on StringTie software
-[StringTie](https://ccb.jhu.edu/software/stringtie/) is used to annotate gene model with RNA-seq data.
+STEP3: RNA-seq annotation based on [StringTie](https://ccb.jhu.edu/software/stringtie/).
 
 ## Requirements
 fastp >= 0.23.4
