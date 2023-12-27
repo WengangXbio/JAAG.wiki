@@ -53,7 +53,7 @@ bed12ToBed6 -i merged_rmpolya_rmsingle.bed > merged_rmpolya_rmsingle.bed6
 ### 4. readthrough detection
 R packages 'splitstackshape', 'dplyr', 'TCseq', 'purrr', 'cluster', 'data.table' are installed before running scripts.
 
-Run 'JAAG_readthrough_1.r' firstly,
+**Run 'JAAG_readthrough_1.r' firstly,**
 ```
 Rscript JAAG_readthrough_1.r [TAMA bed6] [BLAST results] [remove protein names]
 ```
@@ -65,9 +65,8 @@ _remove protein names_ : LORF, cDNA and Uncharacterized protein names from Unipr
 
 Files called "merged_rmpolya_rmsingle_coding.readthrough.reassign" and "'merged_rmpolya_rmsingle_coding.readthrough.collection" will be generated after running 'JAAG_readthrough_1.r'.
 
-Then run 'JAAG_readthrough_2.r' to create "merged_rmpolya_rmsingle_coding.readthrough_reassign.bed"
+**Then run 'JAAG_readthrough_2.r'** to create "merged_rmpolya_rmsingle_coding.readthrough_reassign.bed"
 ```
-Rscript JAAG_readthrough_2.r merged_rmpolya_rmsingle_coding.readthrough.reassign merged_rmpolya_rmsingle.bed merge_rmpolya_rmsingle.Uniprot.PE12.results Uniprot.PE12.uncharacterized_and_cDNA.name
 Rscript JAAG_readthrough_2.r [reassign] [TAMA bed] [BLAST results] [remove protein names]
 ```
 _reassign_ : the readthrough "reassign" file generated above;
@@ -78,6 +77,11 @@ _BLAST results_ : BLAST results by diamond ("merge_rmpolya_rmsingle.Uniprot.PE12
 
 _remove protein names_ : LORF, cDNA and Uncharacterized protein names from Uniprot ("Uniprot.PE12.uncharacterized_and_cDNA.name" from step 1).
 
+For example,
+```
+Rscript JAAG_readthrough_1.r merged_rmpolya_rmsingle.bed6 merge_rmpolya_rmsingle.Uniprot.PE12.results Uniprot.PE12.uncharacterized_and_cDNA.name
+Rscript JAAG_readthrough_2.r merged_rmpolya_rmsingle_coding.readthrough.reassign merged_rmpolya_rmsingle.bed merge_rmpolya_rmsingle.Uniprot.PE12.results Uniprot.PE12.uncharacterized_and_cDNA.name
+```
 A file called "merged_rmpolya_rmsingle_coding.readthrough_reassign.bed" will be generated after running 'JAAG_readthrough_2.r'.
 
 ### 5. Outputs
