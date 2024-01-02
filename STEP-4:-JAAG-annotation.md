@@ -62,4 +62,26 @@ diamond blastx --db Uniprot.PE12.dmnd \
 ```
 Rscript JAAG_V4.r [BED12] [BED6] [BLAST results] [remove protein names]
 ```
+_BED12_: gene annotation file in BED12 format (collection.geneset.bed)
+
+_BED6_: gene annotation file in BED6 format (collection.geneset.bed6)
+
+_BLAST results_: BLAST results from the previous step (collection_geneset.Uniprot_PE12.results)
+
+_remove protein names_: LORF, cDNA and Uncharacterized protein names from Uniprot ("Uniprot.PE12.uncharacterized_and_cDNA.name" from [step 1](https://github.com/WengangXbio/JAAG/wiki/STEP1:-ISO%E2%80%90Seq-annotation)).
+
+For example,
+```
 Rscript JAAG_v4.r collection.geneset.bed collection.geneset.bed6 collection_geneset.Uniprot_PE12.results Uniprot.PE12.uncharacterized_and_cDNA.name
+```
+
+### 4.Output 
+The annotation file called "JAAG.gtf" is created. The gtf format is as follow,
+```
+1       improve transcript      16882   51364   1000    -       .       gene_id MSTRG.3-T;
+1       improve exon    16882   17228   1000    -       .       gene_id MSTRG.3-T; transcript_id MSTRG.3-T;
+1       improve exon    17732   17831   1000    -       .       gene_id MSTRG.3-T; transcript_id MSTRG.3-T;
+1       improve exon    48407   48473   1000    -       .       gene_id MSTRG.3-T; transcript_id MSTRG.3-T;
+1       improve exon    48807   49315   1000    -       .       gene_id MSTRG.3-T; transcript_id MSTRG.3-T;
+1       improve exon    51329   51364   1000    -       .       gene_id MSTRG.3-T; transcript_id MSTRG.3-T;
+```
